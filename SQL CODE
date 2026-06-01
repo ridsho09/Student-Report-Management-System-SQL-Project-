@@ -1,0 +1,277 @@
+1. Create Database:
+
+CREATE DATABASE STUDENTS_REPORT;
+USE STUDENTS_REPORT;
+
+Description
+
+Creates a new database called STUDENTS_REPORT and selects it for use.
+
+Purpose:
+
+Keeps all school report records inside one database
+Organizes student and score tables together
+
+2. Create Students Table
+
+CREATE TABLE STUDENTS(
+     student_id INT AUTO_INCREMENT PRIMARY KEY,
+     full_name VARCHAR(50),
+     class VARCHAR(10)
+);
+Description
+
+Creates a table for storing student information.
+
+Fields:
+
+Column	Meaning
+student_id	Unique ID generated automatically
+full_name	Student full name
+class	Student class
+
+Example:
+
+Ada Okoro – SS1
+Zainab Musa – SS2
+
+3. Insert Student Records
+INSERT INTO students(full_name, class)
+VALUES ('Ada Okoro', 'SS1');
+Description
+
+Adds students to the table.
+
+Purpose:
+
+Populate the database with sample student records
+Prepare data for join operations later
+4. Display Students
+SELECT * FROM STUDENTS;
+Description
+
+Displays all student records currently stored.
+
+Used to:
+
+Verify inserts worked
+Preview available student data
+5. Create Scores Table
+CREATE TABLE SCORES(
+    score_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    student_id INT,
+    subjects VARCHAR(50),
+    scores INT
+);
+
+Description
+
+Creates a second table for student scores.
+
+Relationship:
+
+student_id links to the STUDENTS table
+
+Fields:
+
+Column	Meaning
+score_id	Unique score record
+student_id	Student reference
+Subjects	Subject name
+Scores	Marks obtained
+
+6. Change Auto Increment
+ALTER TABLE scores AUTO_INCREMENT = 101;
+Description
+
+Starts score IDs from 101 instead of 1.
+
+Example:
+
+101
+102
+103
+
+Useful when:
+
+You want a custom numbering format
+7. Drop Table
+DROP TABLE scores;
+Description
+
+Deletes the scores table completely.
+
+Use case:
+
+Rebuilding table structure
+Resetting the project during practice
+8. Insert Scores
+INSERT INTO scores(student_id, subjects, scores)
+VALUES(1,'math',85);
+Description
+
+Adds score records for students.
+
+Examples:
+
+Ada → Math → 85
+John → English → 78
+
+Also demonstrates an invalid match:
+
+(6, 'math',70)
+
+Student ID 6 doesn’t exist in STUDENTS.
+
+Helpful for testing joins.
+
+9. INNER JOIN
+SELECT
+students.student_id,
+students.full_name,
+students.class,
+scores.subjects,
+scores.scores
+FROM students
+INNER JOIN scores
+ON students.student_id = scores.student_id;
+Description
+
+Returns only students who have matching score records.
+
+Shows:
+
+Student name
+Class
+Subject
+Score
+
+Example:
+
+Student	Subject	Score
+Ada	Math	85
+
+Students without scores will not appear.
+
+10. LEFT JOIN + RIGHT JOIN + UNION ALL
+LEFT JOIN ...
+UNION ALL
+RIGHT JOIN ...
+Description
+
+Combines both tables and returns every record.
+
+LEFT JOIN:
+
+All students
+Matching scores if available
+
+RIGHT JOIN:
+
+All scores
+Matching students if available
+
+UNION ALL
+
+merges results
+keeps duplicates
+
+Useful for:
+
+Full comparison
+Finding missing records
+11. Find Students Without Scores
+SELECT
+students.student_id,
+students.full_name,
+students.class
+FROM students
+LEFT JOIN scores
+ON students.student_id = scores.student_id
+WHERE scores. scores IS NULL;
+Description
+
+Shows students who do not yet have score records.
+
+Very useful for:
+
+Missing reports
+Incomplete student results
+
+Example:
+
+Precious Eze → no score entered
+12. CROSS JOIN
+SELECT *
+FROM scores
+CROSS JOIN students
+WHERE scores.student_id = students.student_id;
+Description
+
+Combines records between both tables.
+
+Purpose:
+
+Learn how cross joins behave
+Compare with INNER JOIN
+
+Cross join creates combinations between rows.
+
+Then:
+
+WHERE scores.student_id = students.student_id
+
+filters matching students.
+
+13. DEMO Database – Multiple RIGHT JOIN
+USE DEMO;
+Description
+
+Switches to another database for practicing joins.
+
+RIGHT JOIN with Multiple Tables
+SELECT orders.order_id,
+person.last_name,
+shippers.shippers_id,
+person.person_id
+FROM ((Person
+RIGHT JOIN orders
+ON person.person_id = orders.person_id)
+RIGHT JOIN shippers
+ON orders.shippers_id = shippers.shippers_id);
+Description
+
+Joins:
+
+Person
+Orders
+Shippers
+
+Shows:
+
+Order ID
+Customer
+Shipping company
+
+Useful for understanding multi-table joins.
+
+Skills Demonstrated
+
+This project demonstrates:
+
+✅ Database creation
+✅ Table creation
+✅ Insert statements
+✅ Auto increment
+✅ Primary key
+✅ INNER JOIN
+✅ LEFT JOIN
+✅ RIGHT JOIN
+✅ CROSS JOIN
+✅ UNION ALL
+✅ Filtering with WHERE
+✅ Working with relational tables
+
+FROM students
+CROSS JOIN scores
+WHERE scores. scores IS NULL;
